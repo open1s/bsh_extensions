@@ -38,6 +38,8 @@ The package requests `process.execute`, `network.http`, `workspace.write`, `work
 
 `workspace.read`, `agent.tools.register` and `agent.skills.provide` are low/medium-risk automatic capabilities.
 
+`process.execute` is granted for the runtime entry (`entry = "python3"` in `extension.toml`), not for the tools: a tool call has no program, so a `program:python3`-scoped grant cannot cover one. The tool manifests therefore declare only `network.http` and `workspace.*`.
+
 ## Optional dependency
 
 PDF extraction uses `pypdf` when it is importable:

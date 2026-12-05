@@ -23,7 +23,6 @@
   "capabilities": [
     "network.http",
     "workspace.write",
-    "workspace.read",
-    "process.execute"
+    "workspace.read"
   ]
 }

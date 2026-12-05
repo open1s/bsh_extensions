@@ -31,12 +31,14 @@ This document follows `requirement.md` (the confirmed specification, including i
 
 | Kind | Id | File | Capability | Purpose |
 |---|---|---|---|---|
-| tool | search_literature | tools/search_literature.json | network.http, workspace.write, workspace.read, process.execute | Search OpenAlex + arXiv, append to `reading-list.md`, download arXiv PDFs into `papers/_inbox/`. |
-| tool | intake_papers | tools/intake_papers.json | network.http, workspace.write, workspace.read, process.execute | Extract PDF/BibTeX metadata, complete it from OpenAlex, write note card skeletons into `notes/`. |
-| tool | init_project | tools/init_project.json | workspace.write, workspace.read, process.execute | Create the project skeleton: directories plus methodology and TRIZ/ARIZ markdown skeletons; idempotent, never overwrites, no network. |
+| tool | search_literature | tools/search_literature.json | network.http, workspace.write, workspace.read | Search OpenAlex + arXiv, append to `reading-list.md`, download arXiv PDFs into `papers/_inbox/`. |
+| tool | intake_papers | tools/intake_papers.json | network.http, workspace.write, workspace.read | Extract PDF/BibTeX metadata, complete it from OpenAlex, write note card skeletons into `notes/`. |
+| tool | init_project | tools/init_project.json | workspace.write, workspace.read | Create the project skeleton: directories plus methodology and TRIZ/ARIZ markdown skeletons; idempotent, never overwrites, no network. |
 | skill | research-workflow | skills/research-workflow/SKILL.md | agent.skills.provide | Entry point: search → intake → gap analysis → innovation → proposal drafting; routes to the two specialist skills. |
 | skill | research-methodology | skills/research-methodology/SKILL.md | agent.skills.provide | Protocol (PICO/SPIDER) → reproducible search → PRISMA screening → critical appraisal (RoB 2 / ROBINS-I / CASP thinking) → evidence grading → reproducibility checklist. |
 | skill | ariz-triz | skills/ariz-triz/SKILL.md | agent.skills.provide | TRIZ toolbox (IFR, contradictions, 40 principles, separation, resources, trends) + ARIZ-85C nine-part walk; gaps → verifiable innovation points → proposal 创新点. |
+
+A tool manifest lists only the capabilities that the tool call itself uses. `process.execute` is not one of them: it authorizes the runtime entry declared in `extension.toml` (`entry = "python3"`), while a tool call carries no program, so a program-scoped `process.execute` grant (`--scope program:python3`) can never cover one and declaring it in a tool manifest makes every call to that tool fail with `grant is scoped to program:python3, which does not cover this call`.
 
 `analyze_gaps`, `draft_proposal` and every ARIZ reasoning step are deliberately not tools: they are agent workflow steps, so no empty-shell tools are shipped.
 
